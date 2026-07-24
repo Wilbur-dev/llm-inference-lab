@@ -33,6 +33,12 @@ services:
       CHUNK_OVERLAP: ${CHUNK_OVERLAP:-64}
       EMBEDDING_MODEL: ${EMBEDDING_MODEL:-sentence-transformers/all-MiniLM-L6-v2}
       TOP_K: ${TOP_K:-5}
+      LLM_PROVIDER: ${LLM_PROVIDER:-none}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_DEVICE: ${LLM_DEVICE:-auto}
+      LLM_MAX_NEW_TOKENS: ${LLM_MAX_NEW_TOKENS:-512}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
     volumes:

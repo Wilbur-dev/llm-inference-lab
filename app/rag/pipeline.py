@@ -2,10 +2,10 @@
 
 import time
 
-import httpx
-
 from app.config import get_settings
 from app.exceptions import GenerationError, RetrievalError
+from app.llm.base import LLMClient, LLMGenerationError
+from app.llm.factory import get_llm_client
 from app.logging_config import get_logger
 from app.rag.chunking import chunk_document
 from app.rag.embedding import EmbeddingService
@@ -19,10 +19,16 @@ logger = get_logger(__name__)
 
 
 class RAGPipeline:
-    def __init__(self, collection_name: str | None = None) -> None:
+    def __init__(
+        self,
+        collection_name: str | None = None,
+        *,
+        llm_client: LLMClient | None = None,
+    ) -> None:
         self._embedder = EmbeddingService()
         self._store = VectorStore(collection_name=collection_name)
         self._store.ensure_collection(self._embedder.dimension)
+        self._llm_client = llm_client
 
     def index_document(
         self,
@@ -119,7 +125,13 @@ class RAGPipeline:
         )
         context = _format_context(chunks)
         version = prompt_version or settings.prompt_version
-        answer, mode = _generate_answer(question, context, chunks, version)
+        answer, mode = _generate_answer(
+            question,
+            context,
+            chunks,
+            version,
+            llm_client=self._llm_client,
+        )
         grounding = assess_grounding(
             answer,
             chunks,
@@ -186,6 +198,8 @@ def _generate_answer(
     context: str,
     chunks: list[RetrievedChunk],
     prompt_version: str,
+    *,
+    llm_client: LLMClient | None = None,
 ) -> tuple[str, str]:
     settings = get_settings()
     if not chunks:
@@ -194,41 +208,22 @@ def _generate_answer(
             "no_context",
         )
 
-    if settings.openai_api_key:
+    client = llm_client if llm_client is not None else get_llm_client()
+    if client is not None:
+        messages = PromptBuilder(prompt_version).build_messages(question, context)
         try:
-            return _openai_generate(question, context, prompt_version), "openai"
-        except httpx.HTTPError as exc:
+            answer = client.generate(messages, temperature=settings.llm_temperature)
+            return answer, client.provider_name
+        except LLMGenerationError as exc:
             raise GenerationError(
                 "LLM generation failed",
-                details={"provider": "openai", "error": str(exc)},
+                details={"provider": client.provider_name, **exc.details},
             ) from exc
 
     top = chunks[0]
     return (
         f"Based on retrieved context [1] (score={top.score:.3f}):\n\n"
         f"{top.text}\n\n"
-        f"(Set OPENAI_API_KEY in .env for full LLM synthesis with prompt {prompt_version}.)",
+        f"(Set LLM_PROVIDER in .env for full synthesis with prompt {prompt_version}.)",
         "retrieval_only",
     )
-
-
-def _openai_generate(
-    question: str,
-    context: str,
-    prompt_version: str,
-) -> str:
-    settings = get_settings()
-    builder = PromptBuilder(prompt_version)
-    messages = builder.build_messages(question, context)
-    with httpx.Client(timeout=60.0) as client:
-        resp = client.post(
-            "https://api.openai.com/v1/chat/completions",
-            headers={"Authorization": f"Bearer {settings.openai_api_key}"},
-            json={
-                "model": settings.openai_model,
-                "messages": messages,
-                "temperature": 0.2,
-            },
-        )
-        resp.raise_for_status()
-        return resp.json()["choices"][0]["message"]["content"]
