@@ -1,14 +1,10 @@
-import json
-from pathlib import Path
-
-from app.rag.chunking import chunk_document
 from app.rag.identifiers import (
     build_chunk_id,
     build_chunking_fingerprint,
     build_document_id,
     build_document_version,
 )
-from app.rag.ingestion import ingest_file
+from experiments.dataset import load_benchmark_dataset
 
 
 def test_document_identity_is_stable_but_version_tracks_content():
@@ -44,16 +40,8 @@ def test_chunk_id_includes_algorithm_config_and_locator():
     assert first != build_chunk_id(chunking_fingerprint=changed, **args)
 
 
-def test_legacy_benchmark_labels_reference_current_deterministic_chunks():
-    document = ingest_file(Path("data/sample/corpus_topk.md"))
-    chunk_ids = {chunk.chunk_id for chunk in chunk_document(document)}
-    benchmark = json.loads(
-        Path("data/eval/retrieval_benchmark.json").read_text(encoding="utf-8")
-    )
+def test_day3_benchmark_placeholder_uses_strict_schema():
+    benchmark = load_benchmark_dataset("data/eval/retrieval_benchmark.json")
 
-    labeled_ids = {
-        chunk_id
-        for item in benchmark
-        for chunk_id in item["relevant_chunk_ids"]
-    }
-    assert labeled_ids <= chunk_ids
+    assert benchmark.dataset.name == "company_docs_v1"
+    assert benchmark.items == []

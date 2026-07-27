@@ -1,12 +1,13 @@
 # Production LLM System Benchmark - RAG Baseline
 
 现有 Industrial RAG Platform 正在改造为配置驱动、可复现的 LLM System
-Benchmark。Benchmark 计划 Day 1-2 已完成现状梳理、稳定数据契约、确定性
-Document/Chunk ID 和 YAML 实验配置；批量实验 Runner 将在 Day 3 实现。
+Benchmark。Benchmark 计划 Day 1-3 已完成现状梳理、稳定数据契约、确定性
+Document/Chunk ID、YAML 实验配置，以及可恢复的批量实验 Runner。
 
 - 当前架构与模块输入输出：[`docs/architecture.md`](docs/architecture.md)
 - Benchmark Day 1 审计记录：[`docs/benchmark_week1_day1.md`](docs/benchmark_week1_day1.md)
 - Benchmark Day 2 实施记录：[`docs/benchmark_week1_day2.md`](docs/benchmark_week1_day2.md)
+- Benchmark Day 3 实施记录：[`docs/benchmark_week1_day3.md`](docs/benchmark_week1_day3.md)
 - Baseline 配置：[`experiments/configs/baseline_dense_v1.yaml`](experiments/configs/baseline_dense_v1.yaml)
 - 原项目 Week 1/2 学习记录继续保留，作为现有实现的证据链。
 

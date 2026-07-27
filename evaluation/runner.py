@@ -1,21 +1,20 @@
 """Run retrieval evaluation against a labeled dataset — Week 2 Day 4."""
 
-import json
 from pathlib import Path
 from typing import Callable
 
 from evaluation.metrics import aggregate_metrics
-from app.exceptions import EvaluationError
+from app.exceptions import EvaluationError, ValidationError
+from experiments.dataset import load_benchmark_dataset
 
 
 def load_benchmark(path: Path) -> list[dict]:
-    if not path.exists():
-        raise EvaluationError(f"Benchmark file not found: {path}")
-    with path.open(encoding="utf-8") as f:
-        data = json.load(f)
-    if not isinstance(data, list):
-        raise EvaluationError("Benchmark must be a JSON array of query objects")
-    return data
+    """Load the strict Day 3 dataset for the legacy retrieval-only endpoint."""
+    try:
+        dataset = load_benchmark_dataset(path)
+    except ValidationError as exc:
+        raise EvaluationError(exc.message, details=exc.details) from exc
+    return [item.model_dump(mode="json") for item in dataset.items]
 
 
 def run_retrieval_evaluation(
@@ -27,7 +26,7 @@ def run_retrieval_evaluation(
 ) -> dict:
     """
     Each benchmark item:
-      {"query": "...", "relevant_chunk_ids": ["id1", ...]}
+      {"question": "...", "relevant_chunk_ids": ["id1", ...]}
     retrieve_fn(query, top_k) -> list of objects with .chunk_id
     """
     k_values = k_values or [1, 3, 5]
@@ -36,10 +35,10 @@ def run_retrieval_evaluation(
     per_query: list[dict] = []
 
     for item in benchmark:
-        query = item.get("query")
+        query = item.get("question")
         relevant = set(item.get("relevant_chunk_ids") or [])
         if not query:
-            raise EvaluationError("Benchmark item missing 'query'")
+            raise EvaluationError("Benchmark item missing 'question'")
         hits = retrieve_fn(query, max_k)
         retrieved_ids = [h.chunk_id for h in hits]
         pairs.append((relevant, retrieved_ids))

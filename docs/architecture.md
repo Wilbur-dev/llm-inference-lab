@@ -1,8 +1,8 @@
-# Current Architecture - Benchmark Week 1 Day 2
+# Current Architecture - Benchmark Week 1 Day 3
 
 This document describes the code that exists today. Stable data contracts,
-deterministic indexing, and YAML experiment configuration are complete; the Day 3
-batch runner is intentionally not represented as a completed component.
+deterministic indexing, YAML experiment configuration, and the resumable Day 3
+batch runner are complete.
 
 ## Current data flow
 
@@ -38,9 +38,9 @@ flowchart LR
     end
 ```
 
-The evaluation path currently returns an API response only. Persisted experiment
-runs (`config.yaml`, `predictions.jsonl`, `metrics.json`, `failures.jsonl`, and
-`report.md`) belong to Days 2-7 and are not yet implemented.
+The legacy evaluation path returns an API response only. Full experiment runs
+persist `config.yaml`, `dataset.json`, `manifest.json`, `predictions.jsonl`,
+`metrics.json`, `failures.jsonl`, and `report.md` under a fingerprinted run ID.
 
 ## Module contracts
 
@@ -59,6 +59,8 @@ runs (`config.yaml`, `predictions.jsonl`, `metrics.json`, `failures.jsonl`, and
 | `app/rag/identifiers.py` | source identity, content, chunking descriptor | UUIDs and hashes | Deterministic document/chunk identity |
 | `app/rag/contracts.py` | pipeline method signatures | `RAGPipelineContract` | Common behavior required by future pipeline types |
 | `experiments/config.py` | YAML mapping | validated `ExperimentConfig` | Strict experiment parameters and fingerprint |
+| `experiments/dataset.py` | benchmark JSON | validated `BenchmarkDataset` | Strict question labels and dataset fingerprint |
+| `experiments/runner.py` | config, dataset, pipeline | persisted run artifacts | Batch execution, failure isolation, metrics and resume |
 | `app/rag/registry.py` | `ExperimentConfig` | `RAGPipelineContract` | Create the configured pipeline without Runner branching |
 
 ## Boundary decisions
@@ -94,4 +96,5 @@ Benchmark baseline required at the end of Week 1.
 - The evaluation dataset contains only four retrieval questions.
 - There is no persisted run directory or complete experiment metadata.
 - Latency is logged per request, but p50/p95 and token statistics are not aggregated.
-- The current evaluation runner does not execute generation or classify failures.
+- `evaluation.runner` remains the retrieval-only API adapter; full pipeline
+  execution and failure isolation live in `experiments.runner`.
