@@ -2,28 +2,28 @@
   {
     "query": "Why should teams log both hits and hits_after_threshold?",
     "relevant_chunk_ids": [
-      "0cfc2644-d53c-4ec6-b9b5-5f39c1bb263e"
+      "156a9ff3-5661-5cc4-b397-e6a871bc20e2"
     ],
     "notes": "Manual gold: Score threshold tuning section (hits / hits_after_threshold logging)"
   },
   {
     "query": "What does top_k control in the retrieval pipeline?",
     "relevant_chunk_ids": [
-      "aeff1e10-3d94-48db-ad7c-c415b65b4f12"
+      "156a9ff3-5661-5cc4-b397-e6a871bc20e2"
     ],
     "notes": "Manual gold: Top-k selection guidelines in same chunk"
   },
   {
     "query": "What failure mode is called a threshold cliff?",
     "relevant_chunk_ids": [
-      "32f6f289-fba4-4112-a4fb-2ec5c1a44de9"
+      "b58448f1-37a8-5d4b-adec-4b92e1705ca8"
     ],
     "notes": "Manual gold: Failure modes § Threshold cliff; auto top-2 were 0cfc/0b0be (threshold wording only), rank-3 correct"
   },
   {
     "query": "How do operators sweep score_threshold after a new embedding model?",
     "relevant_chunk_ids": [
-      "b379b817-10c9-492b-ad2b-389637e3f48b"
+      "eb9205f4-8832-5994-9c14-8a36289d45f3"
     ],
     "notes": "Manual gold: Opening § score_threshold sweep after new embedding model"
   }

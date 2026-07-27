@@ -55,7 +55,11 @@ def test_query_no_context_grounding():
 
 
 def test_structured_error_not_found():
-    resp = client.post("/api/v1/ingest/path?path=/nonexistent/file.md")
+    _override_pipeline(MagicMock())
+    try:
+        resp = client.post("/api/v1/ingest/path?path=/nonexistent/file.md")
+    finally:
+        _clear_overrides()
     assert resp.status_code == 404
     data = resp.json()
     assert data["error_code"] == "not_found"

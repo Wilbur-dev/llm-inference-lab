@@ -1,59 +1,97 @@
-# Architecture — Week 1 Minimal RAG
+# Current Architecture - Benchmark Week 1 Day 2
 
-## System diagram
+This document describes the code that exists today. Stable data contracts,
+deterministic indexing, and YAML experiment configuration are complete; the Day 3
+batch runner is intentionally not represented as a completed component.
+
+## Current data flow
 
 ```mermaid
-flowchart TB
-    Client[Client / curl / Postman]
-    API[FastAPI app/api]
-    Ingest[rag/ingestion]
-    Chunk[rag/chunking]
-    Embed[rag/embedding]
-    Qdrant[(Qdrant Vector DB)]
-    Pipe[rag/pipeline]
+flowchart LR
+    subgraph Offline[Offline ingestion]
+        File[PDF or Markdown] --> Parser[ingestion]
+        Parser --> Document[Document]
+        Document --> Chunker[chunking]
+        Chunker --> Chunks[list of Chunk]
+        Chunks --> Embedder[EmbeddingService]
+        Embedder --> Vectors[list of vectors]
+        Chunks --> Store[(Qdrant)]
+        Vectors --> Store
+    end
 
-    Client --> API
-    API --> Pipe
-    Pipe --> Ingest
-    Pipe --> Chunk
-    Pipe --> Embed
-    Embed --> Qdrant
-    Pipe --> Qdrant
+    subgraph Online[Online query]
+        Request[RetrieveRequest or QueryRequest] --> Pipeline[RAGPipeline]
+        Pipeline --> QueryEmbedding[EmbeddingService]
+        QueryEmbedding --> Store
+        Store --> Retrieved[list of RetrievedChunk]
+        Retrieved --> Threshold[score filter]
+        Threshold --> Generator[LLM client or retrieval-only fallback]
+        Generator --> Grounding[citation and grounding checks]
+        Grounding --> Response[QueryResponse]
+    end
+
+    subgraph Evaluation[Current retrieval evaluation]
+        Dataset[retrieval_benchmark.json] --> EvalRunner[evaluation.runner]
+        EvalRunner --> Pipeline
+        EvalRunner --> Metrics[Hit@K / Recall@K / MRR]
+        Metrics --> APIResult[EvaluateResponse]
+    end
 ```
 
-## Module boundaries
+The evaluation path currently returns an API response only. Persisted experiment
+runs (`config.yaml`, `predictions.jsonl`, `metrics.json`, `failures.jsonl`, and
+`report.md`) belong to Days 2-7 and are not yet implemented.
 
-| Module | Responsibility | Week |
-|--------|----------------|------|
-| `app/config.py` | Centralized settings via env | 1 |
-| `app/logging_config.py` | JSON structured logs | 1 |
-| `app/api/` | HTTP contracts, validation | 1 |
-| `app/rag/ingestion.py` | PDF / Markdown parsing | 1–2 |
-| `app/rag/chunking.py` | Size + overlap splitting | 1–3 |
-| `app/rag/embedding.py` | Sentence-transformer encode | 1–4 |
-| `app/rag/vector_store.py` | Qdrant upsert / search | 1–5 |
-| `app/rag/pipeline.py` | Index + retrieve + query | 1–6 |
-| `training/` | Reranker (placeholder) | 3 |
-| `evaluation/` | Hit@K metrics (placeholder) | 2 |
+## Module contracts
 
-## Request flows
+| Module | Input | Output | Responsibility |
+|---|---|---|---|
+| `app/rag/ingestion.py` | file path or uploaded bytes | `Document` | Parse PDF/Markdown and attach source metadata |
+| `app/rag/chunking.py` | `Document`, optional size/overlap | `list[Chunk]` | Split text and record character offsets |
+| `app/rag/embedding.py` | text strings | normalized vectors | Load/cache the embedding model and batch inference |
+| `app/rag/vector_store.py` | chunks/vectors or query vector | count or `list[RetrievedChunk]` | Own all Qdrant access |
+| `app/rag/pipeline.py` | `Document` or query text | ingest summary, retrieved chunks, or query result | Orchestrate components; it does not parse files or expose HTTP |
+| `app/rag/grounding.py` | answer and retrieved chunks | grounding report | Score filtering, refusal and citation validation |
+| `app/llm/` | chat messages | generated text | Provider-specific generation behind a common client |
+| `app/api/` | HTTP payloads | validated HTTP responses | Transport, validation, dependency injection and error mapping |
+| `evaluation/metrics.py` | gold/retrieved ID pairs | aggregate retrieval metrics | Pure metric calculations |
+| `evaluation/runner.py` | labeled retrieval queries and retrieve callback | in-memory evaluation report | Current retrieval-only evaluation loop |
+| `app/rag/identifiers.py` | source identity, content, chunking descriptor | UUIDs and hashes | Deterministic document/chunk identity |
+| `app/rag/contracts.py` | pipeline method signatures | `RAGPipelineContract` | Common behavior required by future pipeline types |
+| `experiments/config.py` | YAML mapping | validated `ExperimentConfig` | Strict experiment parameters and fingerprint |
+| `app/rag/registry.py` | `ExperimentConfig` | `RAGPipelineContract` | Create the configured pipeline without Runner branching |
 
-### Index flow
+## Boundary decisions
 
-1. Upload or path → `ingestion` → `Document`
-2. `chunking` → list of `Chunk`
-3. `embedding` (batched, `torch.no_grad`) → vectors
-4. `vector_store.upsert` → Qdrant
+- File parsing happens in the API or caller before `RAGPipeline.index_document`.
+  The former `index_file` and `index_upload` pass-through methods were removed so
+  the pipeline has one ingestion entry point.
+- `RAGPipeline` owns orchestration, while `VectorStore` is the only Qdrant adapter.
+- Runtime connectivity and secrets come from `app/config.py`; reproducible
+  experiment variables come from validated YAML.
+- API Pydantic schemas remain separate from the internal typed `PipelineResult`.
+  `query()` is a compatibility adapter around the common `run()` contract.
+- The current `RAGPipeline` is the dense implementation. Future BM25, hybrid, or
+  reranking pipelines must satisfy the same `RAGPipelineContract`.
 
-### Query flow
+## Runnable baseline
 
-1. Question → query embedding
-2. Qdrant cosine search → top-k `RetrievedChunk`
-3. Context assembly → LLM or retrieval-only answer
-4. Response with `citations` and `latency_ms`
+The current baseline is dense retrieval with Qdrant, `top_k=5`, no reranker and
+no query rewrite. Generation uses the configured LLM provider or the deterministic
+retrieval-only fallback.
 
-## Design decisions (interview prep)
+```bash
+docker compose up -d --build
+./scripts/run_week1_demo.sh
+```
 
-- **Cosine distance in Qdrant** — Matches normalized sentence embeddings; scale-invariant direction similarity.
-- **Singleton pipeline via `@lru_cache`** — Avoid reloading the embedding model on every request.
-- **Optional OpenAI** — Week 1 works offline; add `OPENAI_API_KEY` when ready for full generation.
+The script verifies health, ingestion, retrieval, grounded query, and Qdrant
+health. This is a functional RAG baseline, not yet the reproducible batch
+Benchmark baseline required at the end of Week 1.
+
+## Remaining gaps after Day 2
+
+- The evaluation dataset contains only four retrieval questions.
+- There is no persisted run directory or complete experiment metadata.
+- Latency is logged per request, but p50/p95 and token statistics are not aggregated.
+- The current evaluation runner does not execute generation or classify failures.

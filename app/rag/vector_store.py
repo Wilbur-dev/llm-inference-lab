@@ -41,6 +41,8 @@ class VectorStore:
         vectors: list[list[float]],
     ) -> int:
         points = []
+        if len(chunks) != len(vectors):
+            raise ValueError("chunks and vectors must have the same length")
         for chunk, vector in zip(chunks, vectors):
             points.append(
                 qmodels.PointStruct(
@@ -51,6 +53,9 @@ class VectorStore:
                         "doc_id": chunk.doc_id,
                         "text": chunk.text,
                         "index": chunk.index,
+                        "document_version": chunk.document_version,
+                        "chunking_fingerprint": chunk.chunking_fingerprint,
+                        "locator": chunk.locator,
                         **chunk.metadata,
                     },
                 )
@@ -80,7 +85,7 @@ class VectorStore:
             )
             hits = response.points
         results: list[RetrievedChunk] = []
-        for hit in hits:
+        for rank, hit in enumerate(hits, start=1):
             payload = hit.payload or {}
             results.append(
                 RetrievedChunk(
@@ -92,6 +97,8 @@ class VectorStore:
                         for k, v in payload.items()
                         if k not in {"text", "chunk_id"}
                     },
+                    rank=rank,
+                    retriever="dense",
                 )
             )
         return results

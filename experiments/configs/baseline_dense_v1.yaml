@@ -1,0 +1,41 @@
+schema_version: "1"
+
+experiment:
+  name: baseline_dense_v1
+  seed: 42
+
+dataset:
+  name: company_docs_v1
+  version: "1"
+
+chunking:
+  strategy: character
+  implementation_version: "1"
+  chunk_size: 500
+  overlap: 50
+
+embedding:
+  provider: sentence_transformers
+  model: sentence-transformers/all-MiniLM-L6-v2
+  batch_size: 32
+  normalize: true
+
+retrieval:
+  type: dense
+  top_k: 5
+  score_threshold: null
+  collection_name: benchmark_baseline_dense_v1
+
+reranker:
+  enabled: false
+
+query_rewrite:
+  enabled: false
+
+generation:
+  provider: none
+  model: null
+  temperature: 0
+  prompt_version: v1_grounded
+  citation_required: true
+  min_grounding_score: 0.0

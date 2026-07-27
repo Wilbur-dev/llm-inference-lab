@@ -23,6 +23,7 @@ from app.api.schemas import (
 )
 from app.config import get_settings
 from app.exceptions import IngestionError, NotFoundError, RetrievalError
+from app.rag.ingestion import ingest_file, ingest_upload as parse_upload
 from app.rag.pipeline import RAGPipeline
 from app.rag.prompts import PromptBuilder
 from app.rag.vector_store import VectorStore
@@ -70,7 +71,8 @@ async def ingest_upload(
     if not file.filename:
         raise IngestionError("Missing filename")
     try:
-        result = pipeline.index_upload(file.filename, data)
+        document = parse_upload(file.filename, data)
+        result = pipeline.index_document(document)
     except ValueError as exc:
         raise IngestionError(str(exc)) from exc
     return IngestResponse(**result)
@@ -85,7 +87,8 @@ def ingest_path(
     if not p.exists():
         raise NotFoundError(f"File not found: {path}")
     try:
-        result = pipeline.index_file(p)
+        document = ingest_file(p)
+        result = pipeline.index_document(document)
     except ValueError as exc:
         raise IngestionError(str(exc)) from exc
     return IngestResponse(**result)

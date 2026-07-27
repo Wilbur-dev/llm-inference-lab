@@ -24,10 +24,17 @@ def _load_model(model_name: str) -> "SentenceTransformer":
 
 
 class EmbeddingService:
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        *,
+        model_name: str | None = None,
+        batch_size: int | None = None,
+        normalize: bool = True,
+    ) -> None:
         settings = get_settings()
-        self._model_name = settings.embedding_model
-        self._batch_size = settings.embedding_batch_size
+        self._model_name = model_name or settings.embedding_model
+        self._batch_size = batch_size or settings.embedding_batch_size
+        self._normalize = normalize
         self._model = _load_model(self._model_name)
 
     @property
@@ -47,7 +54,7 @@ class EmbeddingService:
                     batch,
                     convert_to_numpy=True,
                     show_progress_bar=False,
-                    normalize_embeddings=True,
+                    normalize_embeddings=self._normalize,
                 )
                 all_vectors.extend(vectors.tolist())
         return all_vectors
