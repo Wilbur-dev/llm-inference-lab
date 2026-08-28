@@ -13,7 +13,7 @@ def test_load_baseline_config_and_fingerprint():
 
     assert config.experiment.name == "baseline_dense_v1"
     assert config.retrieval.type == "dense"
-    assert config.chunking.chunk_size == 500
+    assert config.chunking.chunk_size == 300
     assert config.fingerprint() == load_experiment_config(BASELINE).fingerprint()
 
 

@@ -24,7 +24,11 @@ def _dataset() -> BenchmarkDataset:
                 {
                     "query_id": f"q{index:04d}",
                     "question": f"Question {index}?",
+                    "reference_answer": f"Answer {index}.",
+                    "relevant_document_ids": [f"document-{index}"],
                     "relevant_chunk_ids": [f"chunk-{index}"],
+                    "question_type": "single_document_fact",
+                    "difficulty": "easy",
                     "answerable": True,
                     "tags": ["test"],
                 }

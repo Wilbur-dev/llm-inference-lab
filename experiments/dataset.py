@@ -3,8 +3,16 @@
 import hashlib
 import json
 from pathlib import Path
+from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError as PydanticValidationError, field_validator, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    ValidationError as PydanticValidationError,
+    field_validator,
+    model_validator,
+)
 
 from app.exceptions import ValidationError
 from app.rag.identifiers import canonical_json
@@ -19,10 +27,25 @@ class DatasetMetadata(StrictModel):
     version: str = Field(min_length=1)
 
 
+QuestionType = Literal[
+    "single_document_fact",
+    "exact_match",
+    "multi_chunk",
+    "multi_document",
+    "ambiguous",
+    "unanswerable",
+]
+Difficulty = Literal["easy", "medium", "hard"]
+
+
 class BenchmarkItem(StrictModel):
     query_id: str = Field(min_length=1)
     question: str = Field(min_length=1)
+    reference_answer: str | None = None
+    relevant_document_ids: list[str] = Field(default_factory=list)
     relevant_chunk_ids: list[str] = Field(default_factory=list)
+    question_type: QuestionType
+    difficulty: Difficulty
     answerable: bool
     tags: list[str] = Field(default_factory=list)
 
@@ -33,7 +56,7 @@ class BenchmarkItem(StrictModel):
             raise ValueError("must not be blank")
         return value
 
-    @field_validator("relevant_chunk_ids", "tags")
+    @field_validator("relevant_document_ids", "relevant_chunk_ids", "tags")
     @classmethod
     def reject_blank_or_duplicate_values(cls, values: list[str]) -> list[str]:
         if any(not value.strip() for value in values):
@@ -44,10 +67,30 @@ class BenchmarkItem(StrictModel):
 
     @model_validator(mode="after")
     def validate_answerability(self) -> "BenchmarkItem":
-        if self.answerable and not self.relevant_chunk_ids:
-            raise ValueError("answerable items require relevant_chunk_ids")
-        if not self.answerable and self.relevant_chunk_ids:
-            raise ValueError("unanswerable items cannot have relevant_chunk_ids")
+        if self.answerable:
+            if not self.reference_answer or not self.reference_answer.strip():
+                raise ValueError("answerable items require reference_answer")
+            if not self.relevant_document_ids:
+                raise ValueError("answerable items require relevant_document_ids")
+            if not self.relevant_chunk_ids:
+                raise ValueError("answerable items require relevant_chunk_ids")
+            if self.question_type == "unanswerable":
+                raise ValueError(
+                    "answerable items cannot use unanswerable question_type"
+                )
+        else:
+            if self.reference_answer is not None:
+                raise ValueError("unanswerable items cannot have reference_answer")
+            if self.relevant_document_ids:
+                raise ValueError(
+                    "unanswerable items cannot have relevant_document_ids"
+                )
+            if self.relevant_chunk_ids:
+                raise ValueError("unanswerable items cannot have relevant_chunk_ids")
+            if self.question_type != "unanswerable":
+                raise ValueError(
+                    "unanswerable items must use unanswerable question_type"
+                )
         return self
 
 
@@ -68,6 +111,9 @@ class BenchmarkDataset(StrictModel):
         payload = self.model_dump(mode="json")
         payload["items"] = sorted(payload["items"], key=lambda item: item["query_id"])
         for item in payload["items"]:
+            item["relevant_document_ids"] = sorted(
+                item["relevant_document_ids"]
+            )
             item["relevant_chunk_ids"] = sorted(item["relevant_chunk_ids"])
             item["tags"] = sorted(item["tags"])
         return hashlib.sha256(canonical_json(payload).encode("utf-8")).hexdigest()

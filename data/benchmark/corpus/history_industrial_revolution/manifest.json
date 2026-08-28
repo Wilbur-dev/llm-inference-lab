@@ -40,7 +40,7 @@
   "chunking_contract": {
     "strategy": "character",
     "implementation_version": "1",
-    "chunk_size": 500,
+    "chunk_size": 300,
     "overlap": 50
   },
   "documents": [

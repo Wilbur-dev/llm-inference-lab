@@ -71,23 +71,28 @@ def _read_markdown_text(
     )
 
 
-def ingest_file(path: Path) -> Document:
+def ingest_file(
+    path: Path,
+    *,
+    source_namespace: str = "local_file",
+    source_key: str | None = None,
+) -> Document:
     suffix = path.suffix.lower()
     source = str(path.name)
-    source_key = _portable_source_key(path)
+    stable_source_key = source_key or _portable_source_key(path)
     if suffix == ".pdf":
         return _read_pdf_bytes(
             path.read_bytes(),
             source,
-            source_namespace="local_file",
-            source_key=source_key,
+            source_namespace=source_namespace,
+            source_key=stable_source_key,
         )
     if suffix in {".md", ".markdown"}:
         return _read_markdown_text(
             path.read_text(encoding="utf-8"),
             source,
-            source_namespace="local_file",
-            source_key=source_key,
+            source_namespace=source_namespace,
+            source_key=stable_source_key,
         )
     raise ValueError(f"Unsupported file type: {suffix}")
 
