@@ -1,0 +1,118 @@
+{
+  "schema_version": "1",
+  "corpus": {
+    "name": "industrial_revolution_zh",
+    "version": "1",
+    "status": "frozen",
+    "frozen_at": "2026-08-29",
+    "language": "zh-CN",
+    "domain": "history",
+    "document_count": 10,
+    "description": "英国工业革命中文归纳性资料，用于 RAG 检索评测。"
+  },
+  "provenance": {
+    "creation_method": "经人工审核的中文归纳性摘要",
+    "primary_source_count": 0,
+    "secondary_sources": [
+      {
+        "source_id": "wolfe_2015",
+        "title": "The Industrial Revolution: Steam and Steel",
+        "contributor": "James Wolfe",
+        "contributor_role": "editor",
+        "publisher": "Rosen Publishing Group",
+        "year": 2015
+      },
+      {
+        "source_id": "hudson_2009",
+        "title": "The Industrial Revolution",
+        "author": "Pat Hudson",
+        "publisher": "Bloomsbury Academic",
+        "edition_year": 2009,
+        "isbn": "9780713165319"
+      }
+    ],
+    "limitations": [
+      "内容为二手资料的中文归纳，不是原始史料",
+      "未对所有历史事实进行多来源交叉验证",
+      "本语料库仅用于检索和问答系统评测"
+    ]
+  },
+  "chunking_contract": {
+    "strategy": "character",
+    "implementation_version": "1",
+    "chunk_size": 500,
+    "overlap": 50
+  },
+  "documents": [
+    {
+      "source_key": "01_英国工业革命的背景与生产组织.md",
+      "title": "英国工业革命的背景与生产组织",
+      "source_id": "wolfe_2015",
+      "topics": ["commercial_expansion", "domestic_system", "factory_system"],
+      "sha256": "d4238d0ea35aa2ccf6b61f88196ca5d6b42902534d678840be483114e83b10fb"
+    },
+    {
+      "source_key": "02_纺织机器蒸汽动力与煤铁工业.md",
+      "title": "纺织机器、蒸汽动力与煤铁工业",
+      "source_id": "wolfe_2015",
+      "topics": ["textile_machinery", "steam_power", "coal_and_iron"],
+      "sha256": "e4406117abe1a7c0e41269909962f5a4defa81e58924c128ae0ad7715a56c067"
+    },
+    {
+      "source_key": "03_交通革命城市化与乡村变化.md",
+      "title": "交通革命、城市化与乡村变化",
+      "source_id": "wolfe_2015",
+      "topics": ["transport", "urbanization", "agriculture"],
+      "sha256": "1ead653407b3de9acb4634920f53c387b2ac9055ff9fdb151999f07c091f6b96"
+    },
+    {
+      "source_key": "04_工厂劳动童工与社会抗议.md",
+      "title": "工厂劳动、童工与社会抗议",
+      "source_id": "wolfe_2015",
+      "topics": ["factory_labor", "child_labor", "social_protest"],
+      "sha256": "5d24b34603a08e2064164b60a32e1805cde7c34d64c1df89dfb711afc36ad570"
+    },
+    {
+      "source_key": "05_工业化的扩散及经济与家庭影响.md",
+      "title": "工业化的扩散及经济与家庭影响",
+      "source_id": "wolfe_2015",
+      "topics": ["industrial_diffusion", "enterprise", "family_and_gender"],
+      "sha256": "bd37b359d04a82270622c59a85851d939116c95f141ec4bdfdcc624f33de4866"
+    },
+    {
+      "source_key": "06_区域视角下的英国工业革命.md",
+      "title": "区域视角下的英国工业革命",
+      "source_id": "hudson_2009",
+      "topics": ["regional_analysis", "specialization", "capital_and_labor"],
+      "sha256": "03fb592468fd6bd3d2e7322fd30a036c8344745f4d190a47a8bc9860e4e0239c"
+    },
+    {
+      "source_key": "07_约克郡与兰开夏的纺织工业化.md",
+      "title": "约克郡与兰开夏的纺织工业化",
+      "source_id": "hudson_2009",
+      "topics": ["west_yorkshire", "lancashire", "textile_industrialization"],
+      "sha256": "890ce2a49bb59cfbd7f7c21cf3c6ada0a7ec1e70d285653adf543db2abc84e40"
+    },
+    {
+      "source_key": "08_伯明翰与西米德兰的另一条工业化道路.md",
+      "title": "伯明翰与西米德兰的另一条工业化道路",
+      "source_id": "hudson_2009",
+      "topics": ["birmingham", "west_midlands", "small_enterprises"],
+      "sha256": "3de052ab94ca5baf2203ceb117df2dd21f590c09e8f53a02a4eedbadba8e398a"
+    },
+    {
+      "source_key": "09_英格兰东北煤区的工业化.md",
+      "title": "英格兰东北煤区的工业化",
+      "source_id": "hudson_2009",
+      "topics": ["north_east_england", "coal", "regional_capital"],
+      "sha256": "5ab2fa33da97916f2925f464a6a7ad6f2aa60bd68223f450fa4c00afdb163fc2"
+    },
+    {
+      "source_key": "10_威尔德与坎布里亚的工业转型困境.md",
+      "title": "威尔德与坎布里亚的工业转型困境",
+      "source_id": "hudson_2009",
+      "topics": ["weald", "cumbria", "deindustrialization"],
+      "sha256": "d9687bcb06df6e57fe5fe8c8ea8014cbeaa37063c1af494c5f8be508c620dbea"
+    }
+  ]
+}
