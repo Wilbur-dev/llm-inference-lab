@@ -19,7 +19,7 @@ def _dataset() -> BenchmarkDataset:
     return BenchmarkDataset.model_validate(
         {
             "schema_version": "1",
-            "dataset": {"name": "company_docs_v1", "version": "1"},
+            "dataset": {"name": "industrial_revolution_zh", "version": "1"},
             "items": [
                 {
                     "query_id": f"q{index:04d}",

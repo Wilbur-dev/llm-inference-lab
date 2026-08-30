@@ -1,8 +1,723 @@
 {
   "schema_version": "1",
   "dataset": {
-    "name": "company_docs_v1",
+    "name": "industrial_revolution_zh",
     "version": "1"
   },
-  "items": []
+  "items": [
+    {
+      "query_id": "q0001",
+      "question": "工业革命前的家庭制毛纺生产中，商人如何组织从原料到成品的流程？",
+      "reference_answer": "商人购买原毛，交给农民家庭纺成纱，再交给乡村织工织成布，收回后交由其他劳动者整理和染色，最后负责销售。",
+      "relevant_document_ids": [
+        "6fba9876-53c4-5af6-9bfc-461a8aecd061"
+      ],
+      "relevant_chunk_ids": [
+        "532b3b09-c1ac-5311-8b2f-7be592fd9bd2",
+        "fa279eef-02a3-50e7-9fba-2e2868d9fcd3"
+      ],
+      "question_type": "single_document_fact",
+      "difficulty": "easy",
+      "answerable": true,
+      "tags": [
+        "single_document_fact"
+      ]
+    },
+    {
+      "query_id": "q0002",
+      "question": "大型水力和蒸汽动力机器为什么推动生产从家庭转入工厂？",
+      "reference_answer": "这些机器需要集中安装，也便于经营者组织和监督劳动，因此更适合工厂生产。",
+      "relevant_document_ids": [
+        "6fba9876-53c4-5af6-9bfc-461a8aecd061"
+      ],
+      "relevant_chunk_ids": [
+        "fa279eef-02a3-50e7-9fba-2e2868d9fcd3"
+      ],
+      "question_type": "single_document_fact",
+      "difficulty": "easy",
+      "answerable": true,
+      "tags": [
+        "single_document_fact"
+      ]
+    },
+    {
+      "query_id": "q0003",
+      "question": "飞梭提高织布速度后，为什么反而推动了纺纱技术创新？",
+      "reference_answer": "织布速度提高后，原有纺纱能力无法供应足够棉纱，纺纱成为新的瓶颈，因此刺激了珍妮纺纱机、水力纺纱机等技术改进。",
+      "relevant_document_ids": [
+        "4ed269ad-2e01-5367-bacf-63a39672b912"
+      ],
+      "relevant_chunk_ids": [
+        "d02a19d0-8487-5207-8c86-9abb83b30662"
+      ],
+      "question_type": "single_document_fact",
+      "difficulty": "easy",
+      "answerable": true,
+      "tags": [
+        "single_document_fact"
+      ]
+    },
+    {
+      "query_id": "q0004",
+      "question": "瓦特使用独立冷凝器给蒸汽机带来了什么改进？",
+      "reference_answer": "蒸汽不必在工作汽缸内反复冷凝，避免汽缸每个冲程都降温；冷凝形成的真空也增强了推动活塞的效果，从而提高燃料利用和运行效率。",
+      "relevant_document_ids": [
+        "4ed269ad-2e01-5367-bacf-63a39672b912"
+      ],
+      "relevant_chunk_ids": [
+        "871cd150-5a26-5d45-afb1-1813c1096b97"
+      ],
+      "question_type": "single_document_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "tags": [
+        "single_document_fact"
+      ]
+    },
+    {
+      "query_id": "q0005",
+      "question": "运河为什么特别适合运输煤炭等大宗重货？",
+      "reference_answer": "运河船载重量远大于普通马车，一匹马沿纤道即可平稳牵引大量货物；虽然速度不快，但重货单位运输能力高。",
+      "relevant_document_ids": [
+        "4de25a11-3b1b-5b9a-bd06-9a8bebce5fa0"
+      ],
+      "relevant_chunk_ids": [
+        "99e68973-d0de-5bab-ad53-c5a2ce2592e2"
+      ],
+      "question_type": "single_document_fact",
+      "difficulty": "easy",
+      "answerable": true,
+      "tags": [
+        "single_document_fact"
+      ]
+    },
+    {
+      "query_id": "q0006",
+      "question": "工业城市扩张为什么加剧了不同阶层在居住空间上的分离？",
+      "reference_answer": "城市增长快于住房和卫生设施建设，工人多住在工厂附近拥挤、污染严重的贫民区；较富裕家庭则有能力迁往郊区，从而形成按收入分化的居住格局。",
+      "relevant_document_ids": [
+        "4de25a11-3b1b-5b9a-bd06-9a8bebce5fa0"
+      ],
+      "relevant_chunk_ids": [
+        "2126ab9c-bafc-50a7-9cc3-a0214fa1e589",
+        "f00e3df2-def3-5139-a35f-7838bf0956dc"
+      ],
+      "question_type": "single_document_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "tags": [
+        "single_document_fact"
+      ]
+    },
+    {
+      "query_id": "q0007",
+      "question": "工厂制度使劳动者失去了哪些在家庭手工业中拥有的自主性？",
+      "reference_answer": "劳动者不能再自行安排工作时间或把纺织与农活交替进行，而要按时到厂、留在机器旁，服从机器速度、工厂纪律和工头监督。机器生产可能使原有熟练工变成领取普通工资的工厂雇员。",
+      "relevant_document_ids": [
+        "de42dd1b-bf6d-5a73-8dfc-68ad0ffeaa73"
+      ],
+      "relevant_chunk_ids": [
+        "06d415b6-387d-5bf2-a87b-65595ba19412",
+        "1d0c50f1-5b4d-5437-9d20-df236316605d"
+      ],
+      "question_type": "single_document_fact",
+      "difficulty": "easy",
+      "answerable": true,
+      "tags": [
+        "single_document_fact"
+      ]
+    },
+    {
+      "query_id": "q0008",
+      "question": "早期工厂主为什么愿意雇用儿童？",
+      "reference_answer": "儿童可以照看部分机器，工资低于成年人，而且其较小的身体和较好视力可被用于狭窄或危险环境，因此能降低企业用工成本。",
+      "relevant_document_ids": [
+        "de42dd1b-bf6d-5a73-8dfc-68ad0ffeaa73"
+      ],
+      "relevant_chunk_ids": [
+        "15112ac6-104d-599a-b633-a15101dbb74f"
+      ],
+      "question_type": "single_document_fact",
+      "difficulty": "easy",
+      "answerable": true,
+      "tags": [
+        "single_document_fact"
+      ]
+    },
+    {
+      "query_id": "q0009",
+      "question": "为什么英国在1860年占欧洲蒸汽动力的比例下降，并不意味着英国工业衰退？",
+      "reference_answer": "英国仍在增长，但法国、德国和比利时等国家加快采用工业技术，使欧洲总量增长得更多，所以英国所占比例下降。",
+      "relevant_document_ids": [
+        "efa5b71d-3934-5651-b5cb-2023706e3dd2"
+      ],
+      "relevant_chunk_ids": [
+        "8d881250-c21b-5659-84b7-e2a75f63a001"
+      ],
+      "question_type": "single_document_fact",
+      "difficulty": "easy",
+      "answerable": true,
+      "tags": [
+        "single_document_fact"
+      ]
+    },
+    {
+      "query_id": "q0010",
+      "question": "为什么区域分析比全国平均数更能解释英国工业化的不均衡？",
+      "reference_answer": "全国平均数会掩盖各地在产业、工资、资本、劳动力、交通和市场网络上的巨大差异；区域分析能观察这些具体条件如何让某些地方持续工业化、另一些地方停滞或衰退。",
+      "relevant_document_ids": [
+        "fd541db4-2856-5188-99bb-f91a176f1951"
+      ],
+      "relevant_chunk_ids": [
+        "a0a9fe97-7c95-5502-b938-a8274e4f01be",
+        "9abd0710-bf6a-59ad-b3f2-9b723eb7abc4"
+      ],
+      "question_type": "single_document_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "tags": [
+        "single_document_fact"
+      ]
+    },
+    {
+      "query_id": "q0011",
+      "question": "西约克郡的小生产者如何利用信用期限维持流动资金？",
+      "reference_answer": "专业商人用现金或短期票据购买成品，使制造者较快回款；制造者购买羊毛等原料时又能获得较长期信用，两种期限组合缓解了资金压力。",
+      "relevant_document_ids": [
+        "cf829d41-5e40-5773-9ed7-399d62613463"
+      ],
+      "relevant_chunk_ids": [
+        "dc57f8ba-8672-5591-bbc7-44818fd1bd00",
+        "f9632d8f-58e0-5385-a7f9-807df97af115"
+      ],
+      "question_type": "single_document_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "tags": [
+        "single_document_fact"
+      ]
+    },
+    {
+      "query_id": "q0012",
+      "question": "伯明翰的小企业为什么能在工业化过程中长期繁荣？",
+      "reference_answer": "当地产品种类多、订单变化快，未必适合大规模生产；专业小企业能灵活调整产品，并共享原料商、工具制造者、熟练工人、金融和销售渠道形成的集聚优势。",
+      "relevant_document_ids": [
+        "ff1c72b7-b43d-5e4c-bc00-e05abe060d5d"
+      ],
+      "relevant_chunk_ids": [
+        "9c9c2ae0-3694-5800-b8b0-a836c964484a",
+        "25fca11d-bc03-5f56-a1d2-21c39249aff0"
+      ],
+      "question_type": "single_document_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "tags": [
+        "single_document_fact"
+      ]
+    },
+    {
+      "query_id": "q0013",
+      "question": "东北煤区的销售限制协议对当地工业发展起了什么作用？",
+      "reference_answer": "煤矿所有者通过限制新经营者进入和协商销售量来维持价格与利润，稳定收益随后可用于矿山扩建、运输和相关产业投资。",
+      "relevant_document_ids": [
+        "0164a3a0-058a-5545-8cfe-9eda9b3e521a"
+      ],
+      "relevant_chunk_ids": [
+        "2b03ca2c-d6f0-553f-9f26-153e2ca00adc"
+      ],
+      "question_type": "single_document_fact",
+      "difficulty": "easy",
+      "answerable": true,
+      "tags": [
+        "single_document_fact"
+      ]
+    },
+    {
+      "query_id": "q0014",
+      "question": "约1780年前后东北煤区女性劳动发生了怎样的重组？",
+      "reference_answer": "女性和女孩的地下采矿劳动减少，煤炭地面运输更多由轨道和马匹承担；女性没有退出经济，而是更多进入商业化农业，和儿童一起补充农业劳动力。",
+      "relevant_document_ids": [
+        "0164a3a0-058a-5545-8cfe-9eda9b3e521a"
+      ],
+      "relevant_chunk_ids": [
+        "365bed90-7682-57b0-942c-263c334acb89",
+        "31a16f67-ed9f-51a9-95bb-eaa14dc9b08d"
+      ],
+      "question_type": "single_document_fact",
+      "difficulty": "easy",
+      "answerable": true,
+      "tags": [
+        "single_document_fact"
+      ]
+    },
+    {
+      "query_id": "q0015",
+      "question": "威尔德各产业为什么容易被竞争者分别击败？",
+      "reference_answer": "威尔德各产业在资本、经营者和市场网络方面联系不足。玻璃、纺织和炼铁在资本、经营者和市场网络上彼此孤立，没有形成共享技术、信用和基础设施的产业群；一个行业遇到竞争时难以获得其他行业支持。",
+      "relevant_document_ids": [
+        "bd8c00e5-88ee-55e3-bdba-3c584d878ad1"
+      ],
+      "relevant_chunk_ids": [
+        "977e18f5-a462-5002-9049-bc4278ed4044"
+      ],
+      "question_type": "single_document_fact",
+      "difficulty": "medium",
+      "answerable": true,
+      "tags": [
+        "single_document_fact"
+      ]
+    },
+    {
+      "query_id": "q0016",
+      "question": "谁在1733年发明了飞梭？",
+      "reference_answer": "约翰·凯。",
+      "relevant_document_ids": [
+        "4ed269ad-2e01-5367-bacf-63a39672b912"
+      ],
+      "relevant_chunk_ids": [
+        "d02a19d0-8487-5207-8c86-9abb83b30662"
+      ],
+      "question_type": "exact_match",
+      "difficulty": "easy",
+      "answerable": true,
+      "tags": [
+        "exact_match"
+      ]
+    },
+    {
+      "query_id": "q0017",
+      "question": "1830年开通的商业铁路连接了哪两座城市？",
+      "reference_answer": "利物浦和曼彻斯特。",
+      "relevant_document_ids": [
+        "4de25a11-3b1b-5b9a-bd06-9a8bebce5fa0"
+      ],
+      "relevant_chunk_ids": [
+        "d291e885-415b-57ca-aed4-eb4910fce7e6"
+      ],
+      "question_type": "exact_match",
+      "difficulty": "easy",
+      "answerable": true,
+      "tags": [
+        "exact_match"
+      ]
+    },
+    {
+      "query_id": "q0018",
+      "question": "1833年《工厂法》禁止雇用多少岁以下的儿童？",
+      "reference_answer": "九岁以下。",
+      "relevant_document_ids": [
+        "de42dd1b-bf6d-5a73-8dfc-68ad0ffeaa73"
+      ],
+      "relevant_chunk_ids": [
+        "bc2fcf83-5ef9-51ee-bac6-cc924e5e463a"
+      ],
+      "question_type": "exact_match",
+      "difficulty": "easy",
+      "answerable": true,
+      "tags": [
+        "exact_match"
+      ]
+    },
+    {
+      "query_id": "q0019",
+      "question": "英国1840年的蒸汽机总动力约为多少马力？",
+      "reference_answer": "约六十二万马力。",
+      "relevant_document_ids": [
+        "efa5b71d-3934-5651-b5cb-2023706e3dd2"
+      ],
+      "relevant_chunk_ids": [
+        "8d881250-c21b-5659-84b7-e2a75f63a001"
+      ],
+      "question_type": "exact_match",
+      "difficulty": "easy",
+      "answerable": true,
+      "tags": [
+        "exact_match"
+      ]
+    },
+    {
+      "query_id": "q0020",
+      "question": "1770年至1845年间，哪一地区长期实行煤炭销售限制协议？",
+      "reference_answer": "英格兰东北部的诺森伯兰和达勒姆煤区。",
+      "relevant_document_ids": [
+        "0164a3a0-058a-5545-8cfe-9eda9b3e521a"
+      ],
+      "relevant_chunk_ids": [
+        "aca9cfb2-c1c6-52ce-9a7a-3e7075b4711c",
+        "2b03ca2c-d6f0-553f-9f26-153e2ca00adc"
+      ],
+      "question_type": "exact_match",
+      "difficulty": "easy",
+      "answerable": true,
+      "tags": [
+        "exact_match"
+      ]
+    },
+    {
+      "query_id": "q0021",
+      "question": "商业扩张、资本积累和生产组织变化如何共同促成英国工厂制度？",
+      "reference_answer": "贸易和市场扩张提高商品需求，银行、信用和货币发展积累了购买机器、蒸汽机和厂房所需资本；商人先利用家庭制扩大供应并控制生产链，随后把劳动者和工具集中起来。大型动力机器又进一步要求集中安装，最终推动工厂制度形成。",
+      "relevant_document_ids": [
+        "6fba9876-53c4-5af6-9bfc-461a8aecd061"
+      ],
+      "relevant_chunk_ids": [
+        "754d57e0-c3ca-533a-bda5-20bc747377f2",
+        "532b3b09-c1ac-5311-8b2f-7be592fd9bd2",
+        "fa279eef-02a3-50e7-9fba-2e2868d9fcd3"
+      ],
+      "question_type": "multi_chunk",
+      "difficulty": "hard",
+      "answerable": true,
+      "tags": [
+        "multi_chunk"
+      ]
+    },
+    {
+      "query_id": "q0022",
+      "question": "纺织机器、蒸汽机、煤矿和炼铁业怎样形成相互强化的工业体系？",
+      "reference_answer": "纺织厂需要动力和机器，机器制造需要铁；炼铁和蒸汽动力需要煤，煤矿又依赖蒸汽机排水。焦炭炼铁扩大煤炭需求，煤铁和动力供给反过来支持更多机器与工厂，形成循环促进。",
+      "relevant_document_ids": [
+        "4ed269ad-2e01-5367-bacf-63a39672b912"
+      ],
+      "relevant_chunk_ids": [
+        "9a22dd46-54eb-55a3-a9a1-570efba50e03",
+        "11f02439-5e27-5d68-8e39-9f7710e0ce58"
+      ],
+      "question_type": "multi_chunk",
+      "difficulty": "hard",
+      "answerable": true,
+      "tags": [
+        "multi_chunk"
+      ]
+    },
+    {
+      "query_id": "q0023",
+      "question": "交通改善如何同时支持工业生产、城市供给和市场整合？",
+      "reference_answer": "道路、运河、铁路和蒸汽船降低原料与商品运输限制，把煤铁和棉花送入工厂、把制成品送往更远市场；它们也把粮食送入增长中的城市。电报加快价格和订单传播，与交通网络一起连接地方市场，并反过来刺激煤铁和机械生产。",
+      "relevant_document_ids": [
+        "4de25a11-3b1b-5b9a-bd06-9a8bebce5fa0"
+      ],
+      "relevant_chunk_ids": [
+        "99e68973-d0de-5bab-ad53-c5a2ce2592e2",
+        "d291e885-415b-57ca-aed4-eb4910fce7e6",
+        "e92ceefc-fb8a-5a19-b756-53ecdad9468f"
+      ],
+      "question_type": "multi_chunk",
+      "difficulty": "hard",
+      "answerable": true,
+      "tags": [
+        "multi_chunk"
+      ]
+    },
+    {
+      "query_id": "q0024",
+      "question": "英国童工规模下降为什么不能只归因于某一部《工厂法》？",
+      "reference_answer": "1802年法律因缺少执行机制效果有限；1833年法律虽设检查并限制儿童劳动，却主要覆盖纺织业；1847年进一步限制妇女和青少年工时，1870年建立学校供给框架，1880年才强制5至10岁儿童入学。童工下降是工厂监管和教育改革逐步叠加的结果。",
+      "relevant_document_ids": [
+        "de42dd1b-bf6d-5a73-8dfc-68ad0ffeaa73"
+      ],
+      "relevant_chunk_ids": [
+        "15112ac6-104d-599a-b633-a15101dbb74f",
+        "bc2fcf83-5ef9-51ee-bac6-cc924e5e463a"
+      ],
+      "question_type": "multi_chunk",
+      "difficulty": "hard",
+      "answerable": true,
+      "tags": [
+        "multi_chunk"
+      ]
+    },
+    {
+      "query_id": "q0025",
+      "question": "工业化如何同时改变工人阶级与中产阶级家庭中的女性角色？",
+      "reference_answer": "工人阶级女性常在婚前后从事工厂、家政或居家有偿劳动，同时承担购物、育儿和亲属互助，但男性“养家者”观念可能削弱其家庭经济权力；中产女性较少从事有薪工作，主要负责家庭管理、育儿和维持道德化的家庭生活，并有家庭开始限制生育以增加对子女的投入。",
+      "relevant_document_ids": [
+        "efa5b71d-3934-5651-b5cb-2023706e3dd2"
+      ],
+      "relevant_chunk_ids": [
+        "0b3d37d2-d352-57ae-8c57-caaff67faf6d",
+        "65ac5889-faed-5fb2-9af4-d69f48a0cfea",
+        "78f58f5d-b05c-55e5-8d88-619cff0607ad"
+      ],
+      "question_type": "multi_chunk",
+      "difficulty": "hard",
+      "answerable": true,
+      "tags": [
+        "multi_chunk"
+      ]
+    },
+    {
+      "query_id": "q0026",
+      "question": "西约克郡和兰开夏的纺织工业化为什么不能概括为家庭生产被大型工厂迅速取代？",
+      "reference_answer": "西约克郡的小生产、家庭劳动、商人和信用网络长期存在，多数工厂仍较小，家庭与工厂相互配合；兰开夏机器纺纱先集中而织布机械化较慢，家庭还让儿童和年轻女性进厂、成年男性手织，并在订单高峰承担弹性生产。因此两地都是多种组织长期并存。",
+      "relevant_document_ids": [
+        "cf829d41-5e40-5773-9ed7-399d62613463"
+      ],
+      "relevant_chunk_ids": [
+        "cf4cb4c8-3b50-5e78-a54d-67f11d12fb27",
+        "2af3a79c-4c36-50bf-bbd8-18564ac14534",
+        "158b57a3-f675-5a35-a469-2fb4a0d158b8",
+        "ecfec511-c517-5c16-860b-246abf6c400a"
+      ],
+      "question_type": "multi_chunk",
+      "difficulty": "hard",
+      "answerable": true,
+      "tags": [
+        "multi_chunk"
+      ]
+    },
+    {
+      "query_id": "q0027",
+      "question": "为什么威尔德和坎布里亚拥有多种产业，却都没有形成持续、整合的工业化？",
+      "reference_answer": "威尔德受外部资本和市场控制，技术人才容易外流，各产业缺乏共享信用、技术和基础设施的联系；坎布里亚的沿海煤铁业与内陆家庭制造业在资本、劳动力、交通和服务上彼此割裂。两地的问题都不是产业清单太短，而是缺少相互依赖的地区体系。",
+      "relevant_document_ids": [
+        "bd8c00e5-88ee-55e3-bdba-3c584d878ad1"
+      ],
+      "relevant_chunk_ids": [
+        "977e18f5-a462-5002-9049-bc4278ed4044",
+        "0e42029c-b9f0-5b9b-97bb-7cdb1542fa9e",
+        "5c64a8a3-a2bd-533c-8158-271ef0f55cbd",
+        "b89b6bf8-4df0-54f5-8d01-d8844ea78731"
+      ],
+      "question_type": "multi_chunk",
+      "difficulty": "hard",
+      "answerable": true,
+      "tags": [
+        "multi_chunk"
+      ]
+    },
+    {
+      "query_id": "q0028",
+      "question": "蒸汽动力和铁路分别如何改变工业区位，并形成相互促进关系？",
+      "reference_answer": "高效蒸汽机使工厂不再必须靠近急流，可接近城市、矿区、市场或运输节点；铁路把煤和原料运出矿区、把产品送往远方，同时铁路建设需要铁、煤和机车。蒸汽动力支持机器和运输，铁路扩大煤铁及工厂产品市场，两者相互促进。",
+      "relevant_document_ids": [
+        "4ed269ad-2e01-5367-bacf-63a39672b912",
+        "4de25a11-3b1b-5b9a-bd06-9a8bebce5fa0"
+      ],
+      "relevant_chunk_ids": [
+        "828506ce-e5cd-51d8-ba79-fcabaeb57280",
+        "9a22dd46-54eb-55a3-a9a1-570efba50e03",
+        "d291e885-415b-57ca-aed4-eb4910fce7e6",
+        "11f02439-5e27-5d68-8e39-9f7710e0ce58"
+      ],
+      "question_type": "multi_document",
+      "difficulty": "hard",
+      "answerable": true,
+      "tags": [
+        "multi_document"
+      ]
+    },
+    {
+      "query_id": "q0029",
+      "question": "全国工业化叙述为什么容易同时误解伯明翰和英格兰东北部的发展道路？",
+      "reference_answer": "以大型纺织工厂为标准，会忽略伯明翰依靠多品种金属制品、专业小企业和共享服务形成的工业化，也会忽略东北部以煤炭、农业、铁路、工程和造船相互联系的发展道路。区域视角表明工业化可以采用不同产业和组织形式。",
+      "relevant_document_ids": [
+        "fd541db4-2856-5188-99bb-f91a176f1951",
+        "ff1c72b7-b43d-5e4c-bc00-e05abe060d5d",
+        "0164a3a0-058a-5545-8cfe-9eda9b3e521a"
+      ],
+      "relevant_chunk_ids": [
+        "a0a9fe97-7c95-5502-b938-a8274e4f01be",
+        "d0e40aef-22cf-50c2-ae97-c4deceade29f",
+        "a3a4145a-f573-59a6-935d-20623d696d0c",
+        "aca9cfb2-c1c6-52ce-9a7a-3e7075b4711c",
+        "ee0a7f47-cc55-5231-96d8-159ca878e202"
+      ],
+      "question_type": "multi_document",
+      "difficulty": "hard",
+      "answerable": true,
+      "tags": [
+        "multi_document"
+      ]
+    },
+    {
+      "query_id": "q0030",
+      "question": "工厂纪律和中产阶级工作伦理如何从不同层面约束工业劳动者？",
+      "reference_answer": "工厂纪律在生产现场要求劳动者按时到厂、服从机器速度、工头监督并减少交谈；中产工作伦理则在社会观念层面把勤奋视为个人价值，把贫困归因于懒惰，并通过教育和读物传播。前者直接控制劳动过程，后者为自律和严苛贫困政策提供道德解释。",
+      "relevant_document_ids": [
+        "de42dd1b-bf6d-5a73-8dfc-68ad0ffeaa73",
+        "efa5b71d-3934-5651-b5cb-2023706e3dd2"
+      ],
+      "relevant_chunk_ids": [
+        "06d415b6-387d-5bf2-a87b-65595ba19412",
+        "1d0c50f1-5b4d-5437-9d20-df236316605d",
+        "a05bb168-8253-5593-befe-d131c587e43a",
+        "0b3d37d2-d352-57ae-8c57-caaff67faf6d"
+      ],
+      "question_type": "multi_document",
+      "difficulty": "hard",
+      "answerable": true,
+      "tags": [
+        "multi_document"
+      ]
+    },
+    {
+      "query_id": "q0031",
+      "question": "西约克郡与伯明翰的小生产体系有哪些共同优势，又分别依靠什么地区条件？",
+      "reference_answer": "共同优势是专业小生产者能够灵活响应市场，并依靠地区网络降低交易成本。西约克郡主要依靠家庭土地与劳动、专业布商、布匹市场和长短期信用组合；伯明翰主要依靠多样化金属产品、专业技能、共享原料与工具供应、地方银行、运河和远距离销售网络。",
+      "relevant_document_ids": [
+        "cf829d41-5e40-5773-9ed7-399d62613463",
+        "ff1c72b7-b43d-5e4c-bc00-e05abe060d5d"
+      ],
+      "relevant_chunk_ids": [
+        "dc57f8ba-8672-5591-bbc7-44818fd1bd00",
+        "f9632d8f-58e0-5385-a7f9-807df97af115",
+        "9c9c2ae0-3694-5800-b8b0-a836c964484a",
+        "25fca11d-bc03-5f56-a1d2-21c39249aff0"
+      ],
+      "question_type": "multi_document",
+      "difficulty": "hard",
+      "answerable": true,
+      "tags": [
+        "multi_document"
+      ]
+    },
+    {
+      "query_id": "q0032",
+      "question": "为什么煤炭资源帮助英格兰东北部形成多样化工业，却没有保证坎布里亚完成整合工业化？",
+      "reference_answer": "东北部把煤炭收益同本地地主资本、商业化农业、城市市场、铁路、蒸汽船、工程和造船联系起来，形成相互支持的体系；坎布里亚的沿海煤铁钢和造船业与内陆制造业缺乏资本、劳动力、交通和服务联系，地区内部割裂。因此资源必须与地方产业网络结合才能支持持续工业化。",
+      "relevant_document_ids": [
+        "0164a3a0-058a-5545-8cfe-9eda9b3e521a",
+        "bd8c00e5-88ee-55e3-bdba-3c584d878ad1"
+      ],
+      "relevant_chunk_ids": [
+        "1fd66a05-b89c-5ac7-96c5-5e390c56684a",
+        "82e0af48-49a1-5608-bdf3-55c2427efac7",
+        "ee0a7f47-cc55-5231-96d8-159ca878e202",
+        "0e42029c-b9f0-5b9b-97bb-7cdb1542fa9e",
+        "5c64a8a3-a2bd-533c-8158-271ef0f55cbd"
+      ],
+      "question_type": "multi_document",
+      "difficulty": "hard",
+      "answerable": true,
+      "tags": [
+        "multi_document"
+      ]
+    },
+    {
+      "query_id": "q0033",
+      "question": "根据语料，詹姆斯·瓦特是蒸汽机的最初发明者吗？请说明他真正的贡献。",
+      "reference_answer": "不是。纽科门等人在18世纪初已经制造矿井排水蒸汽机。瓦特的重要贡献是独立冷凝器、改善活塞两侧受力、把往复运动转为旋转运动以及调速器等改进，使蒸汽机更高效并可广泛驱动工厂机器。",
+      "relevant_document_ids": [
+        "4ed269ad-2e01-5367-bacf-63a39672b912"
+      ],
+      "relevant_chunk_ids": [
+        "871cd150-5a26-5d45-afb1-1813c1096b97",
+        "828506ce-e5cd-51d8-ba79-fcabaeb57280"
+      ],
+      "question_type": "ambiguous",
+      "difficulty": "medium",
+      "answerable": true,
+      "tags": [
+        "ambiguous"
+      ]
+    },
+    {
+      "query_id": "q0034",
+      "question": "根据语料，城市化是否意味着到19世纪中期英国人都已进入城市工厂工作？",
+      "reference_answer": "不是。到19世纪中期英国大约仍有一半人口不住在城市，城市中也有大量手工业者；住房、食品等传统部门还随城市增长而扩张，新旧生产方式长期并存。",
+      "relevant_document_ids": [
+        "4de25a11-3b1b-5b9a-bd06-9a8bebce5fa0",
+        "efa5b71d-3934-5651-b5cb-2023706e3dd2"
+      ],
+      "relevant_chunk_ids": [
+        "f00e3df2-def3-5139-a35f-7838bf0956dc",
+        "a05bb168-8253-5593-befe-d131c587e43a"
+      ],
+      "question_type": "ambiguous",
+      "difficulty": "medium",
+      "answerable": true,
+      "tags": [
+        "ambiguous"
+      ]
+    },
+    {
+      "query_id": "q0035",
+      "question": "根据语料，工厂化是否让女性劳动退出了生产领域？",
+      "reference_answer": "不是。机器和工厂改变了女性工作的地点和工序：西约克郡女性继续在精纺工厂、手织和家庭经济中劳动；伯明翰女性参与金属制品的钻孔、抛光和着色；东北煤区女性从部分矿业劳动转向农业。变化是劳动重组，不是普遍退出。",
+      "relevant_document_ids": [
+        "efa5b71d-3934-5651-b5cb-2023706e3dd2",
+        "cf829d41-5e40-5773-9ed7-399d62613463",
+        "ff1c72b7-b43d-5e4c-bc00-e05abe060d5d",
+        "0164a3a0-058a-5545-8cfe-9eda9b3e521a"
+      ],
+      "relevant_chunk_ids": [
+        "65ac5889-faed-5fb2-9af4-d69f48a0cfea",
+        "d0f7411e-db5c-5441-80bc-d8191ab43066",
+        "c5ca7f6b-caf8-5ec2-abae-cb149614df83",
+        "365bed90-7682-57b0-942c-263c334acb89"
+      ],
+      "question_type": "ambiguous",
+      "difficulty": "hard",
+      "answerable": true,
+      "tags": [
+        "ambiguous"
+      ]
+    },
+    {
+      "query_id": "q0036",
+      "question": "詹姆斯·瓦特出生于哪一天？",
+      "reference_answer": null,
+      "relevant_document_ids": [],
+      "relevant_chunk_ids": [],
+      "question_type": "unanswerable",
+      "difficulty": "easy",
+      "answerable": false,
+      "tags": [
+        "unanswerable"
+      ]
+    },
+    {
+      "query_id": "q0037",
+      "question": "利物浦—曼彻斯特铁路开通首年的旅客总数是多少？",
+      "reference_answer": null,
+      "relevant_document_ids": [],
+      "relevant_chunk_ids": [],
+      "question_type": "unanswerable",
+      "difficulty": "medium",
+      "answerable": false,
+      "tags": [
+        "unanswerable"
+      ]
+    },
+    {
+      "query_id": "q0038",
+      "question": "1833年《工厂法》实施后的第一年共有多少家工厂受到处罚？",
+      "reference_answer": null,
+      "relevant_document_ids": [],
+      "relevant_chunk_ids": [],
+      "question_type": "unanswerable",
+      "difficulty": "medium",
+      "answerable": false,
+      "tags": [
+        "unanswerable"
+      ]
+    },
+    {
+      "query_id": "q0039",
+      "question": "威尔德在1850年的农业总产值是多少英镑？",
+      "reference_answer": null,
+      "relevant_document_ids": [],
+      "relevant_chunk_ids": [],
+      "question_type": "unanswerable",
+      "difficulty": "medium",
+      "answerable": false,
+      "tags": [
+        "unanswerable"
+      ]
+    },
+    {
+      "query_id": "q0040",
+      "question": "在这十篇语料涵盖的所有地区中，哪一地区的人均实际工资增长率最高？",
+      "reference_answer": null,
+      "relevant_document_ids": [],
+      "relevant_chunk_ids": [],
+      "question_type": "unanswerable",
+      "difficulty": "hard",
+      "answerable": false,
+      "tags": [
+        "unanswerable"
+      ]
+    }
+  ]
 }

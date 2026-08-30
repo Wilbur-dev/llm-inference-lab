@@ -15,7 +15,7 @@ were removed. New items must use a stable `query_id` and `question`:
 ```json
 {
   "schema_version": "1",
-  "dataset": {"name": "company_docs_v1", "version": "1"},
+  "dataset": {"name": "industrial_revolution_zh", "version": "1"},
   "items": [
     {
       "query_id": "q0001",
