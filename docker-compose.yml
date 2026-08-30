@@ -9,7 +9,9 @@ services:
     environment:
       QDRANT__SERVICE__GRPC_PORT: 6334
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:6333/readyz"]
+      # qdrant/qdrant:v1.12.5 does not include curl or wget. Check that the
+      # HTTP listener accepts connections instead of depending on absent tools.
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/6333"]
       interval: 10s
       timeout: 5s
       retries: 5
