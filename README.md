@@ -8,6 +8,7 @@ Document/Chunk ID、YAML 实验配置，以及可恢复的批量实验 Runner。
 - Benchmark Day 1 审计记录：[`docs/benchmark_week1_day1.md`](docs/benchmark_week1_day1.md)
 - Benchmark Day 2 实施记录：[`docs/benchmark_week1_day2.md`](docs/benchmark_week1_day2.md)
 - Benchmark Day 3 实施记录：[`docs/benchmark_week1_day3.md`](docs/benchmark_week1_day3.md)
+- Benchmark Day 5 数据集与首次基线：[`docs/benchmark_week1_day5.md`](docs/benchmark_week1_day5.md)
 - Baseline 配置：[`experiments/configs/baseline_dense_v1.yaml`](experiments/configs/baseline_dense_v1.yaml)
 - 原项目 Week 1/2 学习记录继续保留，作为现有实现的证据链。
 
