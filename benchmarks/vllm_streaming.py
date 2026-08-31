@@ -26,6 +26,7 @@ class BenchmarkRequest:
     request_id: str = ""
     target_prompt_tokens: int | None = None
     temperature: float = 0.0
+    ignore_eos: bool = False
 
     def resolved_request_id(self) -> str:
         return self.request_id or str(uuid.uuid4())
@@ -78,18 +79,22 @@ async def run_request(
     headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
 
     try:
+        payload = {
+            "model": request.model,
+            "messages": [{"role": "user", "content": request.prompt}],
+            "temperature": request.temperature,
+            "max_tokens": request.max_tokens,
+            "stream": True,
+            "stream_options": {"include_usage": True},
+        }
+        if request.ignore_eos:
+            payload["ignore_eos"] = True
+
         async with client.stream(
             "POST",
             "/chat/completions",
             headers=headers,
-            json={
-                "model": request.model,
-                "messages": [{"role": "user", "content": request.prompt}],
-                "temperature": request.temperature,
-                "max_tokens": request.max_tokens,
-                "stream": True,
-                "stream_options": {"include_usage": True},
-            },
+            json=payload,
         ) as response:
             response.raise_for_status()
             async for line in response.aiter_lines():
@@ -113,6 +118,11 @@ async def run_request(
         finished_at = clock()
         if not received_text:
             raise ValueError("stream completed without assistant text")
+        if request.ignore_eos and output_tokens != request.max_tokens:
+            raise ValueError(
+                "fixed-output request returned "
+                f"{output_tokens} tokens, expected {request.max_tokens}"
+            )
     except Exception as exc:
         finished_at = clock()
         status = "failure"

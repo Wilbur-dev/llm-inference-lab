@@ -63,7 +63,8 @@ vllm serve Qwen/Qwen2.5-1.5B-Instruct \
   --port 8000 \
   --dtype auto \
   --max-model-len 4096 \
-  --gpu-memory-utilization 0.85
+  --gpu-memory-utilization 0.85 \
+  --generation-config vllm
 ```
 
 ## 4. API smoke tests (L3/L4)
@@ -112,6 +113,7 @@ python scripts/benchmark_vllm.py \
   --max-tokens 128 \
   --requests-per-group 1 \
   --warmup 1 \
+  --ignore-eos \
   --run-id trial
 ```
 
@@ -127,11 +129,14 @@ python scripts/benchmark_vllm.py \
   --concurrency 1 4 8 16 \
   --max-tokens 128 256 \
   --requests-per-group 20 \
-  --warmup 3
+  --warmup 3 \
+  --ignore-eos
 ```
 
 This produces 24 groups and 480 measured requests. Warm-ups are executed but
-excluded. Metrics are client-observed and include HTTP/network overhead.
+excluded. `--ignore-eos` fixes the generated length at `max-tokens`, preventing
+early end-of-sequence tokens from changing the amount of work across groups.
+Metrics are client-observed and include HTTP/network overhead.
 
 During the matrix, sample GPU utilization and memory in a separate terminal:
 

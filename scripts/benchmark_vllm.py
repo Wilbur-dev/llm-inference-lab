@@ -80,6 +80,7 @@ async def _run_group(
             target_prompt_tokens=prompt["target_prompt_tokens"],
             max_tokens=max_tokens,
             temperature=0.0,
+            ignore_eos=args.ignore_eos,
         )
         async with semaphore:
             return await run_request(client, request, api_key=api_key)
@@ -197,6 +198,7 @@ async def run_matrix(args: argparse.Namespace) -> Path:
         "base_url": args.base_url,
         "model": args.model,
         "temperature": 0.0,
+        "ignore_eos": args.ignore_eos,
         "concurrency": args.concurrency,
         "target_prompt_tokens": sorted(prompts_by_target),
         "max_tokens": args.max_tokens,
@@ -221,6 +223,11 @@ def main() -> int:
     parser.add_argument("--max-tokens", type=int, nargs="+", default=[128, 256])
     parser.add_argument("--requests-per-group", type=int, default=20)
     parser.add_argument("--warmup", type=int, default=3)
+    parser.add_argument(
+        "--ignore-eos",
+        action="store_true",
+        help="Force every successful request to generate exactly max-tokens.",
+    )
     parser.add_argument("--timeout-seconds", type=float, default=120.0)
     parser.add_argument("--output-dir", type=Path, default=Path("runs/vllm"))
     parser.add_argument("--run-id")
