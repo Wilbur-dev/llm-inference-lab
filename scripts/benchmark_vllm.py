@@ -61,6 +61,7 @@ async def _run_group(
     max_tokens: int,
     request_count: int,
     warmup_count: int,
+    ignore_eos: bool,
     raw_path: Path,
 ) -> tuple[list[RequestResult], float]:
     semaphore = asyncio.Semaphore(concurrency)
@@ -80,7 +81,7 @@ async def _run_group(
             target_prompt_tokens=prompt["target_prompt_tokens"],
             max_tokens=max_tokens,
             temperature=0.0,
-            ignore_eos=args.ignore_eos,
+            ignore_eos=ignore_eos,
         )
         async with semaphore:
             return await run_request(client, request, api_key=api_key)
@@ -180,6 +181,7 @@ async def run_matrix(args: argparse.Namespace) -> Path:
                         max_tokens=max_tokens,
                         request_count=args.requests_per_group,
                         warmup_count=args.warmup,
+                        ignore_eos=args.ignore_eos,
                         raw_path=raw_path,
                     )
                     summaries.append(
