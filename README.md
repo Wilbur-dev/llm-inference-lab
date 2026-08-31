@@ -12,6 +12,29 @@ Document/Chunk ID、YAML 实验配置，以及可恢复的批量实验 Runner。
 - Baseline 配置：[`experiments/configs/baseline_dense_v1.yaml`](experiments/configs/baseline_dense_v1.yaml)
 - 原项目 Week 1/2 学习记录继续保留，作为现有实现的证据链。
 
+## vLLM 两天 MVP（真实 RTX 4090）
+
+本分支完成了原生 vLLM 0.28.0 部署、真实 Provider 接入和固定输出的流式
+Benchmark。正式 baseline 覆盖并发 1/4/8/16、输入 128/512/2048 tokens、
+输出 128/256 tokens，共 24 组、480 条正式请求，成功率 100%。
+
+- 实施与复现命令：[`docs/vllm_runbook.md`](docs/vllm_runbook.md)
+- 实验方法、结果和局限：[`docs/vllm_benchmark_report.md`](docs/vllm_benchmark_report.md)
+- 5 分钟讲解与追问题：[`docs/vllm_interview_notes.md`](docs/vllm_interview_notes.md)
+- 24 组配对结果与证据哈希：[`results/vllm/`](results/vllm/)
+- 固定 prompt 数据：[`data/vllm/prompts_qwen2_5_1_5b.jsonl`](data/vllm/prompts_qwen2_5_1_5b.jsonl)
+
+正式受控 baseline 的输出吞吐量从并发 1 的约 228-235 tok/s 提升到并发
+16 的约 1775-2060 tok/s，同时最长输入组的 TTFT P95 上升到约 130 ms。
+这些指标是同机 loopback HTTP 的客户端观测值，不是纯 GPU kernel 时间。
+
+快速查看 benchmark CLI：
+
+```bash
+python scripts/benchmark_vllm.py --help
+python scripts/compare_vllm_runs.py --help
+```
+
 ## Week 2 新增能力
 
 | Day | 功能 | API / 模块 |

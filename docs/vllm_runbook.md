@@ -93,7 +93,7 @@ ssh -L 8000:127.0.0.1:8000 USER@GPU_HOST
 ```bash
 export LLM_PROVIDER=vllm
 export LLM_BASE_URL=http://127.0.0.1:8000/v1
-export LLM_MODEL=qwen2.5-1.5b
+export LLM_MODEL=Qwen/Qwen2.5-1.5B-Instruct
 export LLM_TIMEOUT_SECONDS=120
 ```
 
@@ -158,3 +158,15 @@ artifacts/vllm/gpu_dmon.log
 runs/vllm/<run_id>/requests.jsonl
 runs/vllm/<run_id>/summary.json
 ```
+
+For the controlled performance baseline, start the native server with
+`--generation-config vllm`, keep `OMP_NUM_THREADS` explicit, and run the matrix
+with `--ignore-eos`. This guarantees that every successful request performs the
+same configured amount of decode work. Preserve natural-EOS runs separately;
+they represent application behavior but are not directly interchangeable with
+fixed-output capacity measurements.
+
+The validated AutoDL environment used native vLLM rather than Docker. Docker
+L1 is therefore not evidence from this run and must not be reported as passed.
+See `results/vllm/README.md` for external archive hashes and
+`docs/vllm_benchmark_report.md` for the audited results.

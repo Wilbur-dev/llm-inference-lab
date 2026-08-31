@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-08-31T21:58:17.733946+00:00",
+  "provider": "vllm",
+  "base_url": "http://127.0.0.1:8000/v1",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "used_mock": false,
+  "status": "success",
+  "response": "vLLM continuous batching 是一种优化的批量处理技术，用于提高大型语言模型（LLM）的训练效率和性能。"
+}
