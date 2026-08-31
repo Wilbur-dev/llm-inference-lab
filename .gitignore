@@ -10,3 +10,6 @@ build/
 .DS_Store
 evidence/screenshots/
 runs/
+artifacts/vllm/*.log
+artifacts/vllm/environment.txt
+artifacts/vllm/*_response.json

@@ -1,0 +1,11 @@
+{
+  "model": "qwen2.5-1.5b",
+  "messages": [
+    {
+      "role": "user",
+      "content": "请用三句话解释 KV Cache。"
+    }
+  ],
+  "temperature": 0,
+  "max_tokens": 128
+}
