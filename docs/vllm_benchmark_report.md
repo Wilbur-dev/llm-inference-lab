@@ -110,11 +110,10 @@ the data does not support claiming a performance improvement.
 ## 6. Integration evidence and limitations
 
 The repository's `Settings -> factory -> VLLMClient` path called the real local
-endpoint with `used_mock=false` and received a non-empty response. The 1.5B
-model's answer described continuous batching as improving training efficiency;
-that wording is technically weak because the tested mechanism is serving-time
-inference batching. The response therefore proves connectivity, not answer
-quality.
+endpoint with `used_mock=false` and received a non-empty response. This evidence
+proves connectivity, not answer quality; the public evidence stores response
+presence and a content hash rather than presenting one small-model answer as a
+quality result.
 
 Limitations:
 

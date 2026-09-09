@@ -5,5 +5,7 @@
   "model": "Qwen/Qwen2.5-1.5B-Instruct",
   "used_mock": false,
   "status": "success",
-  "response": "vLLM continuous batching 是一种优化的批量处理技术，用于提高大型语言模型（LLM）的训练效率和性能。"
+  "response_nonempty": true,
+  "response_sha256": "2abc628a7673653da2577e417b59d4bca25c6d9898e61abc802f9ee543200eb1",
+  "scope": "connectivity evidence only; answer quality was not evaluated"
 }

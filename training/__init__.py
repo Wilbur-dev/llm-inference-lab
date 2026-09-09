@@ -1,1 +1,1 @@
-"""PyTorch reranker training — Week 3 placeholder."""
+"""Reserved namespace for future reranker training experiments."""

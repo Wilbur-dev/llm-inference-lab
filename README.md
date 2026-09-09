@@ -1,146 +1,177 @@
-# Production LLM System Benchmark - RAG Baseline
+# LLM Inference Lab
 
-现有 Industrial RAG Platform 正在改造为配置驱动、可复现的 LLM System
-Benchmark。Benchmark 计划 Day 1-3 已完成现状梳理、稳定数据契约、确定性
-Document/Chunk ID、YAML 实验配置，以及可恢复的批量实验 Runner。
+[![Tests](https://github.com/Wilbur-dev/llm-inference-lab/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Wilbur-dev/llm-inference-lab/actions/workflows/tests.yml)
 
-- 当前架构与模块输入输出：[`docs/architecture.md`](docs/architecture.md)
-- Benchmark Day 1 审计记录：[`docs/benchmark_week1_day1.md`](docs/benchmark_week1_day1.md)
-- Benchmark Day 2 实施记录：[`docs/benchmark_week1_day2.md`](docs/benchmark_week1_day2.md)
-- Benchmark Day 3 实施记录：[`docs/benchmark_week1_day3.md`](docs/benchmark_week1_day3.md)
-- Benchmark Day 5 数据集与首次基线：[`docs/benchmark_week1_day5.md`](docs/benchmark_week1_day5.md)
-- Baseline 配置：[`experiments/configs/baseline_dense_v1.yaml`](experiments/configs/baseline_dense_v1.yaml)
-- 原项目 Week 1/2 学习记录继续保留，作为现有实现的证据链。
+面向 LLM Serving 与 RAG 评测的可复现实验项目。仓库包含统一 LLM Provider、真实单卡 vLLM 部署与流式性能基准，以及带稳定语料、Chunk ID 和人工标注问题集的检索实验基础设施。
 
-## vLLM 两天 MVP（真实 RTX 4090）
+## 项目亮点
 
-本分支完成了原生 vLLM 0.28.0 部署、真实 Provider 接入和固定输出的流式
-Benchmark。正式 baseline 覆盖并发 1/4/8/16、输入 128/512/2048 tokens、
-输出 128/256 tokens，共 24 组、480 条正式请求，成功率 100%。
+- **统一 Provider**：通过同一配置入口切换 OpenAI、Hugging Face Transformers
+  本地推理和独立 vLLM OpenAI-compatible 服务。
+- **真实 GPU 基准**：在 RTX 4090 上部署 vLLM 0.28.0 与
+  Qwen2.5-1.5B-Instruct，完成 24 组、480 请求的固定输出受控实验。
+- **流式指标**：逐请求记录 TTFT、E2E、TPOT、token usage、成功状态和错误；汇总 P50/P95、请求吞吐与输出吞吐。
+- **可复现数据**：语料 manifest、内容 fingerprint、确定性 Document/Chunk ID、chunk catalog、40 题人工 Benchmark 和可恢复实验 Runner。
+- **诚实边界**：明确区分真实 GPU 证据、Mock 单元测试和未验证范围；不把
+  Docker、OMP 调整或模型回答质量包装成已证明的优化结果。
 
-- 实施与复现命令：[`docs/vllm_runbook.md`](docs/vllm_runbook.md)
-- 实验方法、结果和局限：[`docs/vllm_benchmark_report.md`](docs/vllm_benchmark_report.md)
-- 5 分钟讲解与追问题：[`docs/vllm_interview_notes.md`](docs/vllm_interview_notes.md)
-- 24 组配对结果与证据哈希：[`results/vllm/`](results/vllm/)
-- 固定 prompt 数据：[`data/vllm/prompts_qwen2_5_1_5b.jsonl`](data/vllm/prompts_qwen2_5_1_5b.jsonl)
+## vLLM 实测结果
 
-正式受控 baseline 的输出吞吐量从并发 1 的约 228-235 tok/s 提升到并发
-16 的约 1775-2060 tok/s，同时最长输入组的 TTFT P95 上升到约 130 ms。
-这些指标是同机 loopback HTTP 的客户端观测值，不是纯 GPU kernel 时间。
+环境：单卡 NVIDIA RTX 4090 24GB、vLLM 0.28.0、PyTorch 2.13.0+cu132、Qwen/Qwen2.5-1.5B-Instruct、原生 Python 服务。
 
-快速查看 benchmark CLI：
+实验矩阵：
+
+```text
+并发：       1 / 4 / 8 / 16
+输入长度：   128 / 512 / 2048 tokens
+输出长度：   128 / 256 tokens（ignore_eos=true）
+正式请求：   24 组 × 20 = 480
+结果：       480/480 成功
+```
+
+| 并发 | 输出吞吐范围 | TTFT P95 范围 |
+|---:|---:|---:|
+| 1 | 227.7-234.7 tok/s | 22.1-45.5 ms |
+| 4 | 741.3-794.7 tok/s | 39.7-54.9 ms |
+| 8 | 1191.7-1329.1 tok/s | 42.0-86.1 ms |
+| 16 | 1775.1-2060.3 tok/s | 71.0-130.4 ms |
+
+GPU 活跃采样期间 SM 利用率平均 97.9%，功耗平均 289.6W，最高温度 64°C。
+并发提高显著增加总吞吐，同时长 Prompt、高并发下的 TTFT P95 上升，体现了
+Continuous Batching 的吞吐-延迟权衡。
+
+- [完整 Benchmark Report](docs/vllm_benchmark_report.md)
+- [24 组 Baseline/OMP 配对结果](results/vllm/baseline_vs_omp1.csv)
+- [证据清单与原始压缩包 SHA-256](results/vllm/README.md)
+- [复现 Runbook](docs/vllm_runbook.md)
+- [5 分钟项目讲解与追问题](docs/vllm_interview_notes.md)
+- [最终验收边界](docs/vllm_completion_checklist.md)
+
+## 架构
+
+```text
+Application / Benchmark Client
+              │
+              ▼
+     Config + Provider Factory
+       ┌──────┼──────────┐
+       ▼      ▼          ▼
+    OpenAI  Transformers  VLLMClient
+                           │ HTTP streaming
+                           ▼
+                    vLLM API Server
+                           │
+                           ▼
+                     NVIDIA GPU Model
+
+RAG Benchmark: frozen corpus → deterministic chunks → Qdrant → retrieval metrics
+```
+
+## Provider 配置
+
+### vLLM
 
 ```bash
+export LLM_PROVIDER=vllm
+export LLM_BASE_URL=http://127.0.0.1:8000/v1
+export LLM_MODEL=Qwen/Qwen2.5-1.5B-Instruct
+export LLM_TIMEOUT_SECONDS=120
+```
+
+vLLM 的真实 RTX 4090 部署、Provider 调用和性能矩阵均已验证。启动服务及运行Benchmark 的完整命令见 [vLLM Runbook](docs/vllm_runbook.md)。
+
+### Hugging Face Transformers
+
+```bash
+export LLM_PROVIDER=huggingface
+export LLM_MODEL=Qwen/Qwen2.5-0.5B-Instruct
+export LLM_DEVICE=cpu
+```
+
+该模式在应用 Python 进程内加载模型，适合功能验证与低并发任务，不等同于Hugging Face 在线 Inference API。
+
+### OpenAI
+
+```bash
+export LLM_PROVIDER=openai
+export LLM_BASE_URL=https://api.openai.com/v1
+export LLM_MODEL=gpt-4o-mini
+export LLM_API_KEY='set-in-shell-only'
+```
+
+OpenAI Provider 已通过 Mock 自动化测试；仓库不包含真实 API Key 或线上响应。
+
+## 本地测试
+
+推荐使用独立 Python 3.11 环境：
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pytest -q
+```
+
+查看 vLLM 工具：
+
+```bash
+python scripts/build_vllm_prompts.py --help
 python scripts/benchmark_vllm.py --help
 python scripts/compare_vllm_runs.py --help
 ```
 
-## Week 2 新增能力
+## RAG Benchmark
 
-| Day | 功能 | API / 模块 |
-|-----|------|------------|
-| 1 | Prompt Builder + 版本化 | `GET /api/v1/prompts`，`prompt_version` on query |
-| 2 | Citation + 幻觉控制 | `app/rag/grounding.py`，`grounding` in query response |
-| 3 | top-k / score_threshold 实验 | `POST /api/v1/experiments/retrieval` |
-| 4 | Hit@K / Recall@K / MRR | `POST /api/v1/evaluate/retrieval`，`evaluation/` |
-| 5 | 结构化错误 | `app/exceptions.py`，`error_code` JSON |
-| 6 | 单元测试 + API 测试 | `tests/test_*week2*` |
-| 7 | 检索设计报告 | `docs/retrieval_design_report.md`，`docs/week2_journal.md` |
+RAG 部分保留完整的数据与检索实验能力：
 
-## Week 1 能力（保留）
+- 冻结的工业革命中文语料与 manifest；
+- `chunk_size=300` 的确定性 chunk catalog；
+- 40 题人工标注检索集；
+- Hit@K、Recall@K、MRR；
+- top-k 与 score-threshold 实验；
+- grounded answer、引用和拒答逻辑；
+- 配置 fingerprint、原始结果和断点恢复。
 
-| Day | 功能 | API / 模块 |
-|-----|------|------------|
-| 1 | FastAPI 骨架、配置、日志、健康检查 | `GET /api/v1/health` |
-| 2 | PDF / Markdown 入库 | `POST /api/v1/ingest/upload` |
-| 3 | 分块（size + overlap） | `app/rag/chunking.py` |
-| 4 | Embedding（batch + no_grad） | `app/rag/embedding.py` |
-| 5 | Qdrant 向量库 | `docker compose` + `health/qdrant` |
-| 6 | 检索 + grounded 回答 + 引用 | `POST /api/v1/query` |
-| 7 | 文档与架构图 | `docs/`, `docs/week1_journal.md` |
+相关文档：
 
-## 快速开始
+- [架构说明](docs/architecture.md)
+- [语料和检索 Baseline](docs/benchmark_week1_day5.md)
+- [检索设计报告](docs/retrieval_design_report.md)
 
-### Docker（推荐）
+运行 RAG 全链路需要 Qdrant。Docker 与本机混合运行方式见
+[Docker 说明](docs/docker.md)。
 
-```bash
-cd /path/to/llm-inference-lab
-docker compose up -d --build
+## 目录结构
+
+```text
+app/             API、配置、LLM Provider 与 RAG pipeline
+benchmarks/      vLLM streaming 请求与指标采集
+data/            冻结语料、chunk catalog、问题集和固定 prompts
+evaluation/      检索指标
+experiments/     配置驱动、可恢复的实验 Runner
+results/vllm/    可提交的真实实验摘要与证据哈希
+scripts/         数据构建、服务、Benchmark 与汇总工具
+tests/           单元及 API 测试
+docs/            Runbook、实验报告、设计和面试材料
 ```
 
-API 文档：http://127.0.0.1:8000/docs  
-详见 [docs/docker.md](docs/docker.md)。混合开发（仅 Qdrant 在 Docker、API 本机热重载）：`docker compose -f docker-compose.dev.yml up -d`。
+## 已验证与未声称范围
 
-### Week 2 演示流程
+已验证：
 
-```bash
-# 入库
-curl -X POST "http://127.0.0.1:8000/api/v1/ingest/upload" \
-  -F "file=@data/sample/rag_overview.md"
+- Hugging Face Transformers CPU 非 Mock 生成；
+- vLLM RTX 4090 非 Mock 调用与受控性能矩阵；
+- OpenAI/Hugging Face/vLLM Provider 自动化测试；
+- RAG 数据契约、检索指标及实验基础设施。
 
-# 带 grounding 的问答
-curl -X POST "http://127.0.0.1:8000/api/v1/query" \
-  -H "Content-Type: application/json" \
-  -d '{"question": "Why do we use chunk overlap?", "prompt_version": "v2_strict_citations"}'
+未声称：
 
-# Day 3–4：corpus_topk 进 documents_topk（与 rag_overview 的 documents 分离）
-python scripts/run_retrieval_experiments.py --part topk
-python scripts/build_eval_benchmark.py
-curl -X POST "http://127.0.0.1:8000/api/v1/evaluate/retrieval" \
-  -H "Content-Type: application/json" \
-  -d '{"top_k": 10}'
-
-# 或一键脚本
-chmod +x scripts/run_week2_demo.sh
-./scripts/run_week2_demo.sh
-```
-
-### 本机 Python
-
-```bash
-source .venv/bin/activate
-pip install -r requirements.txt
-docker compose -f docker-compose.dev.yml up -d
-uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
-pytest tests/ -v
-```
-
-### 环境变量（Week 2）
-
-```bash
-PROMPT_VERSION=v1_grounded          # v1_grounded | v2_strict_citations | v3_refusal_aware
-SCORE_THRESHOLD=                    # 可选，过滤低分 chunk
-MIN_GROUNDING_SCORE=0.0
-EVAL_K_VALUES=1,3,5
-EVAL_BENCHMARK_PATH=data/eval/retrieval_benchmark.json
-```
-
-## 项目结构
-
-```
-industrial-rag-platform/
-├── app/
-│   ├── rag/prompts.py       # Week 2 prompts
-│   ├── rag/grounding.py     # Week 2 grounding
-│   ├── exceptions.py        # Week 2 errors
-│   └── api/error_handlers.py
-├── evaluation/
-│   ├── metrics.py           # Hit@K, Recall@K, MRR
-│   └── runner.py
-├── data/eval/retrieval_benchmark.json
-├── scripts/run_week2_demo.sh
-├── docs/week2_journal.md
-└── docs/retrieval_design_report.md
-```
-
-## 面试追问（Week 2）
-
-1. **为什么 prompt 要版本化？** — 线上可回滚、可对比实验、与 eval 集绑定 reproducible 行为。
-2. **Hit@K 和 Recall@K 区别？** — Hit：top-k 是否出现任一相关文档；Recall：相关文档被找回的比例。
-3. **MRR 解决什么问题？** — 衡量第一个相关结果排名多靠前，比 Hit@1 更细。
-4. **score_threshold 调太高会怎样？** — precision↑ recall↓，可能无 context 导致拒答。
-5. **如何 debug retrieval 变差？** — `/experiments/retrieval` 矩阵 + `/evaluate/retrieval` 指标 + 日志 `hits_after_threshold`。
+- AutoDL 内的 Docker GPU passthrough；
+- 生产级 Kubernetes vLLM 集群；
+- 多 GPU 或 7B/14B 性能；
+- OMP=1 带来显著性能提升；
+- 当前实验能够衡量回答质量或生产 P99/SLO goodput。
 
 ## License
 
-MIT — 个人学习项目
+MIT，见 [LICENSE](LICENSE)。

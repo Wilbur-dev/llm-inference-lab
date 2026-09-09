@@ -40,7 +40,7 @@ def test_chunk_id_includes_algorithm_config_and_locator():
     assert first != build_chunk_id(chunking_fingerprint=changed, **args)
 
 
-def test_day3_benchmark_placeholder_uses_strict_schema():
+def test_reviewed_benchmark_uses_strict_schema():
     benchmark = load_benchmark_dataset("data/eval/retrieval_benchmark.json")
 
     assert benchmark.dataset.name == "industrial_revolution_zh"

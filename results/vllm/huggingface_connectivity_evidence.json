@@ -1,0 +1,12 @@
+{
+  "started_at_local": "2026-09-10T00:09:01+08:00",
+  "provider": "huggingface",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "device": "cpu",
+  "used_mock": false,
+  "status": "success",
+  "elapsed_seconds_including_first_download": 185.59,
+  "response_nonempty": true,
+  "response_sha256": "12911373c09bcda87d1017dfe5ccc3a083320ebd4410ba6ca9f942bdb54c2bcb",
+  "scope": "connectivity evidence only; answer quality was not evaluated"
+}
