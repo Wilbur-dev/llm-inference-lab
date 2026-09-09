@@ -171,7 +171,3 @@ docs/            Runbook、实验报告、设计和面试材料
 - 多 GPU 或 7B/14B 性能；
 - OMP=1 带来显著性能提升；
 - 当前实验能够衡量回答质量或生产 P99/SLO goodput。
-
-## License
-
-MIT，见 [LICENSE](LICENSE)。
